@@ -1,11 +1,143 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
 </head>
+
 <body>
-    
+
+    <button onclick="abrirNuevaVentana()">Abrir Ventana 400x300</button>
+
+    <script>
+
+        //funciones para la nueva ventana----------------------------------------
+
+        function abrirNuevaVentana() {
+            // definir la url de la página que se abrira en la nueva ventana.
+            const url = "about:blank";
+
+            // elejir el nombre de la ventana 
+            const nombreVentana = "MiVentana";
+
+            // marcar las dimensiones y otras opciones.
+            const opciones = "width=400,height=300,resizable=yes,scrollbars=yes";
+
+            // creamos al nueva ventana abriendola con los datos elejidos
+            let nuevaVentana = window.open(url, nombreVentana, opciones);
+
+            // Llamada a la función de llenado
+            rellenarNuevaVentana(nuevaVentana);
+        }
+
+        function rellenarNuevaVentana(ventana) {
+
+            // Si la ventana fue bloqueada, salimos de la función
+            if (!ventana) {
+                alert("Ventana bloqueada. Por favor, desactiva el bloqueador de pop-ups.");
+                return;
+            }
+
+            // Los datos se obtienen de la ventana principal
+            const urlCompleta = window.location.href;
+            const protocolo = window.location.protocol;
+            const nombreNavegador = navigator.appName;
+
+            // creamos el html de la ventana
+            const contenidoHTML = `
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>Información de Navegador</title>
+                </head>
+                <body>
+                    <h3>Ejemplo de Ventana Nueva</h3>
+                    <p>URL Completa: ${urlCompleta}</p>
+                    <p>Protocolo utilizado: ${protocolo}</p>
+                    <p>Nombre en código del navegador: ${nombreNavegador}</p>
+                </body>
+                </html>
+            `;
+
+            ventana.document.open();
+            ventana.document.write(contenidoHTML);
+            ventana.document.close();
+        }
+
+        // codigo de la ventana principal independiente de la nueva ventana---------------------------------------
+
+        document.write("<h1>TAREA DWEC03</h1><hr/>");
+
+        //pedimos datos
+
+        let nombre = prompt("Introduce tus datos");
+        let diaN = prompt("El dia de tu nacimiento es:");
+        let mesN = prompt("El mes de tu nacimiento es:");
+        let anyoN = prompt("El año de tu nacimiento es:");
+
+        // imprimimos por pantalla el saludo
+
+        document.write("<p>Buenos días: <b>" + nombre + "</b></p>");
+
+        // calculamos la longitud del nombre
+
+        let longitud = nombre.length;
+        document.write("<p>Tu nombre tiene, contando los espacios, " + longitud + " caracteres.</p>");
+
+        //buscamos la primera a del nombre lo pasamos a minusculas primero para poder buscar la a indiferentemente si es mayusculas o minusculas
+
+        let indicePrimeraA = nombre.toLowerCase().indexOf("a");
+        document.write("<p>La primera A de tu nombre está en la posicion , " + (indicePrimeraA + 1) + ".</p>");
+
+        //buscamos la ultima a del nombre lo pasamos a minusculas primero para poder buscar la a indiferentemente si es mayusculas o minusculas
+
+        let indiceultimaA = nombre.toLowerCase().lastIndexOf("a");
+        document.write("<p>La ultima A de tu nombre está en la posicion , " + (indiceultimaA + 1) + ".</p>");
+
+         //buscamos la ultima a del nombre lo pasamos a minusculas primero para poder buscar la a indiferentemente si es mayusculas o minusculas
+
+        let nombreCortado = nombre.substring(3);
+        document.write("<p>Si le quitamos las tres primeras letras a tu nombre se queda así:  " + nombreCortado + ".</p>");
+
+        // pasamoe el nombre a mayusculas
+
+        document.write("<p>Tu nombre todoen mayusculas se ve así:  " + nombre.toLocaleUpperCase() + ".</p>");
+
+        //caluclamos edad restando ayo actual al año de nacimiento
+
+        let fecha = new Date();
+        let edad = fecha.getFullYear() - anyoN;
+
+        document.write("<p>Tienes   " + edad + " años.</p>");
+
+        //Imprimimos fecha nacimiento
+
+        let fechaN = new Date(anyoN, mesN -1, diaN);
+        let diaSemana = fechaN.getDay();
+        let semana = ["Domingo", "Lunes", "MArtes", "Miercoles", "Jueves", "Viernes", "Sabado"  ];
+
+
+        document.write("<p> Naciste un feliz " + semana[diaSemana] + " del año " + anyoN);
+
+        // coseno de 180 radianes si fueran grados la formula es mas larga
+
+        document.write("<p>El coseno de 180 es =   " + Math.cos(180) + ".</p>");
+
+        // hayamos e lmayor de (34,67,23,75,35,19)
+        let arrayNumeros = [34,67,23,75,35,19]; // creamos un array aunque podriamos pasarle los numeros directamente
+        let numM = Math.max(...arrayNumeros); // usamos los ... para decirle al metodo que expanda el array (Operador Spread)
+        document.write("<p>El numero mayor entre  (34,67,23,75,35,19) es el    " + numM + ".</p>");
+
+        // numer al azar
+
+        let aleatorio = Math.random().toFixed(10);
+
+        document.write("<p>Ejemplo de numero aleatorio: " + aleatorio + ".</p>");
+
+    </script>
+
 </body>
+
 </html>
