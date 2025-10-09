@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      /* Estilos CSS para que la tabla tenga bordes y sea legible */
+      table {
+        border-collapse: collapse; /* Combina los bordes de las celdas para que no se vean dobles*/
+        width: 50%;
+        margin: 20px;
+      }
+
+      th,
+      td {
+        border: 1px solid #000000;
+        padding: 8px;
+        text-align: left;
+      }
+
+      th {
+        text-align: center;
+        background-color: #738ee6;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Practica 2</h1>
+    <h2>Datos censales</h2>
+
+    <script>
+      // pedimos los datos segun especificaciones del ejercicio
+      let nombre = prompt("Introduce el nombre");
+      let apellidos = prompt("Introduce los apellidos");
+      let nacimiento = prompt("Fecha de nacimiento (dd-mm-aaaa)");
+      let direccion = prompt(
+        "Direccion (Calle, numero, puerta. codigo postal - población )"
+      );
+      let idiomas = prompt("Idiomas que habla separados por comas");
+      let hijos = prompt(
+        "Introduce el nombre de los hijos separados por un guion - "
+      );
+
+      //convertimos el nombre en mayusculas
+      nombre = nombre.toUpperCase();
+
+      //convertimos la fecha introducida por el usuario en una fecha de javaScript
+      // primero semaramos la fecha en sus parte
+      let fechaSeparada = nacimiento.split("-");
+      // la convertimos a enteros por que es lo que espera la funcion date
+      let dia = parseInt(fechaSeparada[0]);
+      let mes = parseInt(fechaSeparada[1]);
+      let anyo = parseInt(fechaSeparada[2]);
+
+      let fechaN = new Date(anyo, mes - 1, dia);
+      //console.log(fechaN);
+
+      // calculamos la edad
+
+      let fechaActual = new Date();
+      let edad = fechaActual.getFullYear() - fechaN.getFullYear();
+      // console.log(edad);
+
+      //separamos la direccion para poder mostrarla por partes
+
+      let direccionSeparada = direccion.split(",");
+      let poblacion = direccionSeparada[3].split("-");
+
+      // separamos los idiomas para poder mostrarlos separados
+
+      let idiomasSeparados = idiomas.split(",");
+
+      // separamos el nombre de los hijos para poder contgarlos
+
+      let nombresHijos = hijos.split("-");
+      // creamos la tabla y vamos intrdouciendo los datos
+      document.write("<table>");
+
+        // para cada dato creamos una fila y sus dos columnas
+        document.write("<th colspan='2'> Datos del Ciudadano</th>"); // para que ocupe 2 columnas el titulo
+        document.write("<tr>");
+        document.write(
+            "<td>Nombre</td><td>" + apellidos + ", " + nombre + "</td>"
+        );
+        document.write("</tr>");
+        document.write("<tr>");
+         document.write("<td>Edad</td><td>" + edad + "</td>");
+        document.write("</tr>");
+        document.write("<tr>");
+            document.write("<td>Calle</td><td>" + direccionSeparada[0] + "</td>");
+        document.write("</tr>");
+        document.write("<tr>");
+            document.write("<td>Patio</td><td>" + direccionSeparada[1] + "</td>");
+        document.write("</tr>");
+        document.write("<tr>");
+            document.write("<td>Puerta</td><td>" + direccionSeparada[2] + "</td>");
+        document.write("</tr>");
+        document.write("<tr>");
+            document.write("<td>Codigo Postal</td><td>" + poblacion[0] + "</td>");
+        document.write("</tr>");
+        document.write("<tr>");
+            document.write("<td>Población</td><td>" + poblacion[1] + "</td>");
+        document.write("</tr>");
+        document.write("<tr>"); // cramos una fila con el primer idioma para que solo aparezca 1 vez el titulo idioma
+            document.write("<td>Idiomas</td><td>" + idiomasSeparados[0] + "</td>");
+        document.write("</tr>");
+        for (let i = 1; i < idiomasSeparados.length; i++) { // un bucle para crear las demas filas con la columna titulo bacia
+            document.write("<tr>");
+               document.write("<td></td><td>" + idiomasSeparados[i] + "</td>");
+            document.write("</tr>");
+        }
+        document.write("<tr>");
+            document.write(
+               "<td>Numero de hijos</td><td>" + (nombresHijos.length + 1) + "</td>"
+            );
+        document.write("</tr>");
+
+      document.write("</table>");
+    </script>
+  </body>
+</html>
