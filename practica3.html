@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      /* 1. Estilos para el contenedor principal */
+      #zonadibujo {
+        /* Usamos display Grid para organizar las celdas en una cuadrícula perfecta */
+        display: grid;
+
+        /* definimos 30 columnas, cada una de 10px de ancho */
+        grid-template-columns: repeat(30, 10px);
+
+        /* definimos 30 filas implícitamente, cada una de 10px de alto */
+        grid-auto-rows: 10px;
+
+        /* eliminamos el espacio entre las celdas, quedaba raro si no */
+        gap: 0;
+
+        /* Borde general para el tablero  */
+        border: 1px solid #000;
+
+        /* sin definir la altura y la anchura total de la zona de dibujo, no se mostraban los bordes inferiro y derecho*/
+        width: 302px;
+        height: 302px;
+      }
+
+      /* 2. Estilos base para cada celda  */
+      /* Usamos la clase 'celda' que asignaremos con JavaScript */
+      .celda {
+        /* auqnue el grid ya tiene el tamaño, lovolvemos a poner */
+        width: 10px;
+        height: 10px;
+
+        /* Borde según el indica el ejercicio */
+        border: 1px solid white;
+
+      
+      }
+    </style>
+  </head>
+  <body>
+    <!-- creamos el div  general  -->
+    <div id="zonadibujo"></div>
+
+    <script>
+      // capturamos el div para poder usarlo en el script
+      marco = document.getElementById("zonadibujo");
+
+      // con un for anidado creamos cada una de las celdas que al estar definido en el css
+      // las cualidades de zonadibujo en grid 30, 10 se crearan correctamente
+      for (let i = 0; i < 30; i++) {
+        for (let j = 0; j < 30; j++) {
+          const nuevaCelda = document.createElement("div"); // creacion de la celda
+          nuevaCelda.className = "celda"; // asignacion de la clase adecuada
+
+          let r = Math.floor(Math.random() * 256); // creamos aleatoriamente el porcentage de rojo
+          let b = Math.floor(Math.random() * 256); // creamos aleatoriamente el porcentage de azul
+          let g = Math.floor(Math.random() * 256); // creamos aleatoriamente el porcentage de verde
+
+          // me sorprende un error que he tenido, pensaba que las comillas simples de la tecla de interrogante era
+          // la que tenia que usar para poder utilizar variables en el texto, pero eso me ha dado fallo
+          // buscando he encontrado que tenia que usar el acento invertido. 
+          nuevaCelda.style.backgroundColor = `rgb(${r}, ${g}, ${b})`; // le asignamos el color de fondo
+
+          marco.appendChild(nuevaCelda); //añadimos la celda al elemento zonadibujo
+        }
+      }
+    </script>
+  </body>
+</html>
